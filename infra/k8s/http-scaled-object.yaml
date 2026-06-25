@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: nimble-maxwell-f4d55b1aee-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-49becb-coll-4275b38bb810460189459099b565321e/ # e.g. /infallible-naveen-... nimble-maxwell-f4d55b1aee/
+  scaleTargetRef:
+    name: nimble-maxwell-f4d55b1aee-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: nimble-maxwell-f4d55b1aee-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
